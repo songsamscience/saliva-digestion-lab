@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="dark light">
-<meta name="version" content="1.2">
+<meta name="version" content="1.3">
 <meta name="description" content="녹말 용액에 증류수와 침 용액을 넣고 35~40 ℃ 물에 담가, 아이오딘-아이오딘화 칼륨 용액의 청람색이 사라지고 베네딕트 용액이 황적색으로 변하는 것으로 침의 소화 작용을 알아보는 중학교 과학 가상실험실">
 <meta property="og:title" content="송쌤과학 가상실험실 | 침의 소화 작용">
 <meta property="og:description" content="같은 물에 담갔는데 왜 침 용액을 넣은 시험관만 청람색이 사라질까요? 두 시험관을 견주며 침이 녹말에 한 일을 찾아요">
@@ -367,6 +367,8 @@ figure.mini{margin:0;position:sticky;top:8px;border:1px solid var(--line-1);bord
 .hintp,.modelp,.revp{margin-top:8px;padding:10px 12px;border-radius:var(--r-2);font:400 15px/1.65 var(--font-ui)}
 .hintp{background:var(--warn-soft)}
 .hintp p,.modelp p{margin:0}
+.hintp .hint-more{margin-top:8px}
+.hintp .hint2{margin-top:8px;padding-top:8px;border-top:1px solid var(--line-1);outline:none}
 .hintp small{display:block;margin-top:4px;color:var(--text-2);font-size:12px}
 .modelp{background:var(--ok-soft)}
 .modelp h4,.revp h4{margin:0 0 4px;font:800 13px/1.3 var(--font-ui)}
@@ -526,6 +528,24 @@ figure.mini{margin:0;position:sticky;top:8px;border:1px solid var(--line-1);bord
 @keyframes dhFlow{to{stroke-dashoffset:-14}}
 @media (prefers-reduced-motion:reduce){.dh-arrow .line{animation:none}}
 
+/* ── 6-3 추가: 쓸개즙 · 물 · 무기염류 · 암죽관 표식 (6-3 설계서 8절, 2026-12-24). 6-7이 이어 쓴다.
+   영양소 · 소화효소 색은 6-1 · 6-2 블록의 것을 그대로 쓴다. 색만으로 나누지 않고 모양(홈 없는 캡슐 · 물결 · 마름모 · 가운데 막대)과 이름을 늘 함께 쓴다 ── */
+:root{ --dj-bile:#66700F; --dj-water:#1F6FA8; --dj-mineral:#56677A; --dj-lacteal:#7D6A1F; }
+:root[data-theme="dark"]{ --dj-bile:#C9D46A; --dj-water:#8CC8F0; --dj-mineral:#B8C4CF; --dj-lacteal:#E3CF7A; }
+
+/* ── 6-6 추가: 물 · 무기염류 표식, 확대 창의 두 칸과 벽, 관 속 액체 · 오줌, 검사지 색 (6-6 설계서 8절, 2026-12-24). 6-7이 이어 쓴다.
+   두 테마 공통(밝은 판과 그림 위에서만 쓴다). 색만으로 나누지 않고 모양(빈 고리 · 십자) · 자리 · 단계 글자를 늘 함께 쓴다 ── */
+:root{
+  --kd-water:#1F7FA8; --kd-salt:#5B6770; --kd-blood-bg:#F6DCDD; --kd-fluid-bg:#F7EFC2; --kd-wall:#B06F66;
+  --kd-filtrate:#E6CF62; --kd-urine:#C9920E; --kd-strip:#F3F1EA;
+  --kd-glu-0:#9ADBD2; --kd-glu-1:#93A135; --kd-glu-2:#74431D;
+  --kd-pro-0:#F2E07A; --kd-pro-1:#98B83A; --kd-pro-2:#3A8257;
+}
+
+/* ── 6-7 추가: 에너지 표시 칸 · 멈춘 기관계 (6-7 설계서 8절, 2026-12-24). 불꽃 · 번개 꼴을 쓰지 않고 칸 수와 글자를 늘 함께 쓴다 ── */
+:root{ --cr-energy:#E8891A; --cr-energy-line:#7A4300; --cr-energy-off:rgba(120,120,120,.35); --cr-stop:#6B7480; }
+:root[data-theme="dark"]{ --cr-energy:#FFA63D; --cr-energy-line:#3A2100; --cr-stop:#A8B2BD; }
+
 /* 6-2 침의 소화 작용 — 이 실험실만의 규칙(.sd-). 실험대 색은 두 테마 공통(unit6.css 「6-1 추가」·「6-2 추가」) */
 :root{--focus-stage:#0F4C8A}
 :root[data-theme="light"]{--accent:#C23B22;--accent-strong:#9E2C17;--accent-soft:#F9E4DF;--on-accent:#fff;--focus:#9E2C17}
@@ -643,6 +663,8 @@ figure.mini{margin:0;position:sticky;top:8px;border:1px solid var(--line-1);bord
 .sd-steps i svg{width:11px;height:11px;stroke-width:3;visibility:hidden}
 .sd-steps .done i svg{visibility:visible}.sd-steps .done i{border-color:var(--ok);color:var(--ok)}
 .sd-steps .now{color:var(--text-1);font-weight:800}.sd-steps .now i{border-color:var(--text-1);border-width:4px}
+.sd-predict[hidden]{display:none}
+.sd-predict.low{order:9;position:sticky;bottom:0;z-index:7;padding:8px 12px 10px;background:var(--surface-1);border-top:1px solid var(--line-2);box-shadow:0 -8px 20px -12px rgb(0 0 0/.5)}
 .sd-predict p{margin:0 0 6px;font:600 14px/1.4 var(--font-ui)}
 .sd-pchips{display:grid;grid-template-columns:1fr 1fr 1.3fr 2fr;gap:6px}
 .sd-pchip{min-height:44px;padding:0 4px;border:1px solid var(--line-2);border-radius:var(--r-2);background:none;color:var(--text-1);font:600 13px/1.2 var(--font-ui);cursor:pointer}
@@ -809,7 +831,7 @@ figure.mini{margin:0;position:sticky;top:8px;border:1px solid var(--line-1);bord
     </div>
     <section class="sd-panel" aria-label="단계와 도구">
       <ol class="sd-steps" aria-label="단계"></ol>
-      <button class="btn primary sd-go" type="button" data-act="go" hidden>02로 가기</button>
+      <button class="btn primary sd-go" type="button" data-act="go" hidden>02 검출하기로 가기</button>
       <div class="sd-predict"><p></p><div class="sd-pchips" role="group" aria-label="예상"></div></div>
       <div class="sd-model"><button class="btn sd-lenson" type="button" data-act="lens" aria-pressed="false"></button><div class="sd-lensbox" hidden></div></div>
       <div class="sd-acts"><button class="btn" type="button" data-act="undo"></button><button class="btn" type="button" data-act="restart"></button></div>
@@ -830,6 +852,7 @@ figure.mini{margin:0;position:sticky;top:8px;border:1px solid var(--line-1);bord
     </div>
     <section class="sd-panel" aria-label="단계와 도구">
       <ol class="sd-steps" aria-label="단계"></ol>
+      <button class="btn primary sd-go" type="button" data-act="go" hidden>03 탐구 질문으로 가기</button>
       <div class="sd-model"><button class="btn sd-lenson" type="button" data-act="lens" aria-pressed="false"></button><div class="sd-lensbox" hidden></div></div>
       <div class="sd-acts"><button class="btn" type="button" data-act="undo"></button><button class="btn" type="button" data-act="restart"></button></div>
       <label class="check sd-names"><input type="checkbox"> 색 이름 표시</label>
@@ -1050,6 +1073,7 @@ const SS = (() => {
     store.set('screen', id);
     if (CFG.onScreen) CFG.onScreen(id, prev);
     fitTop();   // 고른 탭은 굵은 글자라 폭이 바뀜
+    if (prev !== id) { const mn = document.querySelector('main.app'); if (mn) mn.scrollTop = 0; }   // 휴대폰: 앞 탭에서 굴린 자리가 남지 않게
     if (CFG.onResize) requestAnimationFrame(CFG.onResize);
   }
   function tabBadge(id, text) {
@@ -1784,8 +1808,9 @@ svg .drag-target.drag-over{stroke-dasharray:none;stroke-width:3}
   return { make, history, coach, get active() { return active; } };
 })();
 
-/* ═══════ 송쌤과학 중2 가상실험실 공통 부품 v3.0 — 탐구 질문 (전역 Quest, §9) ═══════
+/* ═══════ 송쌤과학 중2 가상실험실 공통 부품 v3.1 — 탐구 질문 (전역 Quest, §9) ═══════
    shell_v3.js(SS) 다음에 넣는다. SS.init을 부른 뒤에 Quest.create를 부른다(store가 실험실 id를 알아야 한다).
+   v3.1: 힌트 글에 「<br><b>그래도 어렵다면</b>」이 있으면 그 뒤는 ‘한 단계 더 보기’를 눌러야 보인다(한 번에 다 보이면 단계로 좁혀지지 않음).
    정책: 힌트는 잠그지 않음 · min자 이상 쓰면 모범 답안 단추 활성 · 확인창 · 열면 처음 답안 readonly 잠금 + 다시 쓰기 칸.
    const quest = Quest.create({ mount, key:'q', min:20, lead, questions:[{id,title,q,hint,model}], minis:{[id]:{title,how,ar,make,controls,act,sync}}, onProgress, onReport });
    반환: { render(), step(dt), progress(), items(), data(), wipe(), figSvg(qid), questions, open(qid) } */
@@ -1805,6 +1830,11 @@ const Quest = (() => {
     const progress = () => Q.filter(q => len(answers[q.id]) >= MIN).length;
 
     /* ── 그리기 ── */
+    function hintHtml(q) {
+      const m = String(q.hint).split(/\s*<br>\s*(?=<b>그래도 어렵다면<\/b>)/);
+      if (m.length < 2) return `<p>${q.hint}</p>`;
+      return `<p>${m[0]}</p><button type="button" class="btn small hint-more" data-hint2="${q.id}" aria-controls="${P}hint2-${q.id}">한 단계 더 보기</button><p class="hint2" id="${P}hint2-${q.id}" tabindex="-1" hidden>${m.slice(1).join('<br>')}</p>`;
+    }
     function cardHtml(q, i) {
       const M = minis[q.id], id = q.id;
       return `<details class="qcard" id="${P}card-${id}" data-q="${id}" ${i === 0 ? 'open' : ''}>
@@ -1818,7 +1848,7 @@ const Quest = (() => {
           <textarea id="${P}ans-${id}" data-ans="${id}" rows="5" placeholder="관찰한 내용을 바탕으로 내 문장으로 설명해 보세요. (두세 문장이면 충분합니다)"></textarea>
           <div class="arow"><span class="cnt num" id="${P}cnt-${id}">0자</span><span class="lockline" id="${P}lk-${id}" hidden>🔒 처음 답안은 그대로 남겨 두었어요. 아래 다시 쓰기 칸에 새로 정리해 보세요.</span></div>
           <div class="abtns"><button class="btn small" data-hint="${id}" aria-expanded="false" aria-controls="${P}hint-${id}">💡 힌트 보기</button><button class="btn small" data-model="${id}" aria-controls="${P}model-${id}">📖 모범 답안 보기</button></div>
-          <div class="hintp" id="${P}hint-${id}" hidden><p>${q.hint}</p><small>힌트는 답안을 잠그지 않아요.</small></div>
+          <div class="hintp" id="${P}hint-${id}" hidden>${hintHtml(q)}<small>힌트는 답안을 잠그지 않아요.</small></div>
           <div class="modelp" id="${P}model-${id}" hidden><h4>모범 답안 · 이렇게 쓰면 좋아요</h4><p>${q.model}</p></div>
           <div class="revp" id="${P}revp-${id}" hidden><h4>✏️ 모범 답안을 보고 다시 쓰기</h4><p class="revnote">처음 쓴 답안은 그대로 남습니다. 모범 답안과 견주어 빠뜨린 내용을 채워 내 문장으로 다시 정리해 보세요.</p>
             <textarea id="${P}rv-${id}" data-rv="${id}" rows="4" placeholder="모범 답안에서 새로 알게 된 내용을 넣어 다시 써 보세요." aria-label="${i + 1}번 다시 쓴 답안"></textarea><span class="cnt num" id="${P}rcnt-${id}">0자</span></div>
@@ -1942,6 +1972,7 @@ const Quest = (() => {
         if (!p.hidden && !hints[d.hint]) { hints[d.hint] = true; store.set(SK.hints, hints); syncCard(d.hint); }
         return;
       }
+      if (d.hint2) { const p = $m(`#${P}hint2-${d.hint2}`); p.hidden = false; t.hidden = true; p.focus({ preventScroll: true }); return; }
       if (d.model) { askModel(d.model); return; }
       if (t.hasAttribute('data-mini-reset')) { const f = t.closest('.mini'); if (f) miniReset(f.dataset.q); return; }
       if (d.mini && t.tagName === 'BUTTON') { const f = t.closest('.mini'); if (f) miniAct(f.dataset.q, d.mini, d.v != null ? d.v : null, t); return; }
@@ -2957,7 +2988,7 @@ const Scenes = (() => {
 })();
 
 /* ═══════ 6-2 침의 소화 작용 — 화면 글 전부. 낱말은 TERMS · Indicator · Nutrients에서만 받아 조립한다 ═══════ */
-const APP_VERSION = '1.2', APP_DATE = '2026-12-24';
+const APP_VERSION = '1.3', APP_DATE = '2026-12-24';
 const TITLE = '침의 소화 작용';
 const IOD = Indicator.info('iodine'), BEN = Indicator.info('benedict'), MC = Model.CONFIG;
 const TERMS = {
@@ -2989,10 +3020,10 @@ const GUIDE = {
       case 'oneIn': return `한 시험관만 담갔어요. ${pair}`;
       case 'paused': return `${num(`${Model.clock(g.min)} / ${Model.clockMax}`)}에서 멈췄어요. ${pair}`;
       case 'running': return `${num(`${Model.clock(g.min)} / ${Model.clockMax}`)} · 두 시험관의 색을 견주어 보세요.`;
-      case 'done': return '10분이 지났어요. 띠의 칸을 눌러 색이 어떻게 달라졌는지 되짚어 보고, 줄마다 골라요.';
+      case 'done': return `10분이 지났어요. 띠의 칸을 눌러 색이 어떻게 달라졌는지 되짚어 보고, 줄마다 골라요.${g.p ? ` 내 예상은 ‘${PREDICT_KO[g.p]}’였어요.` : ''}`;
       case 'noted': return '두 줄을 모두 골랐어요. 견주기를 눌러 보세요.';
       case 'viewing': return `${num(`${g.min}분`)} 때의 모습이에요.`;
-      case 'right': return `${TW}는 ${IOD.after} 그대로이고, ${TS}는 ${IOD.after}이 옅어지다가 사라졌어요. 남은 ${IOD.before}은 ${IOD.short}의 원래 색이에요. ${TERMS.starch}은 어디로 갔을까요? 02에서 찾아봐요.`;
+      case 'right': return `${TW}는 ${IOD.after} 그대로이고, ${TS}는 ${IOD.after}이 옅어지다가 사라졌어요. 남은 ${IOD.before}은 ${IOD.short}의 원래 색이에요. ${TERMS.starch}은 어디로 갔을까요? 02에서 찾아봐요.${g.p ? small(g.p === LS ? `예상(${PREDICT_KO[g.p]})이 맞았어요.` : `예상: ${PREDICT_KO[g.p]} → 실제: 시험관 ${LS}만`) : ''}`;
       default: return '띠의 위 줄과 아래 줄을 다시 견주어 보세요.';
     }
   },
@@ -3055,21 +3086,21 @@ const MINI_TEXT = {
 const QUESTIONS = [
   {
     id: 'q1', title: '두 시험관에서 다른 것 한 가지',
-    q: `두 시험관에는 똑같이 ${TERMS.starch} 용액과 ${IOD.short}이 들어 있어요. ${TW}에는 ${eul(TERMS.water)}, ${TS}에는 ${eul(TERMS.saliva)} 넣었어요. 두 시험관을 ${TERMS.warm}에 10분 담가 보세요. 두 시험관의 색은 시간이 지나면서 각각 어떻게 되었나요? 관찰한 사실과, 두 시험관에서 다르게 한 조건 한 가지를 쓰세요.`,
-    hint: `<b>먼저</b> 간이 실험에서 두 시험관을 모두 물 비커로 옮기고, 0분·5분·10분 칸의 색을 위아래로 견주어 보세요.<br><b>그래도 어렵다면</b> 「${TW}는 처음에 ○○색이었고 10분 뒤에도 ○○. ${TS}는 ○○색이 점점 ○○.」에 맞춰 쓰고, 두 시험관에 넣은 것을 견주어 보세요.`,
+    q: `두 시험관을 ${TERMS.warm}에 10분 담가 보세요. ${TW}와 ${TS}의 색은 시간이 지나면서 각각 어떻게 되었나요? 두 시험관에서 다르게 한 조건 한 가지도 찾아 쓰세요.`,
+    hint: `<b>먼저</b> 간이 실험에서 두 시험관을 모두 물 비커로 옮기고, 0분·5분·10분 칸의 색을 위아래로 견주어 보세요.<br><b>그래도 어렵다면</b> 「${TW}는 처음에 ○○색이었고 10분 뒤에도 ○○. ${TS}는 ○○색이 점점 ○○.」에 맞춰 써 보세요. 다르게 한 조건은 시험관의 이름표에서 찾을 수 있어요.`,
     model: `${TW}는 10분 동안 <mark>${IOD.after} 그대로</mark>였고, ${TS}는 ${IOD.after}이 <mark>점점 옅어지다가 사라져</mark> ${IOD.short}의 색인 ${IOD.before}만 남았다. 두 시험관에서 다르게 한 것은 <mark>${eul(TERMS.water)} 넣었는지 ${eul(TERMS.saliva)} 넣었는지</mark> 한 가지뿐이다.`,
   },
   {
     id: 'q2', title: `${TERMS.starch}은 어디로 갔을까`,
-    q: `10분 뒤 ${TS}의 용액은 ${eul(IOD.short)} 떨어뜨려도 ${euro(IOD.after)} 변하지 않았고, ${eul(BEN.short)} 넣고 데우자 ${euro(BEN.after)} 변했어요. ${TW}는 반대였어요. 이 두 가지 결과를 근거로, ${TS}의 ${TERMS.starch}이 어떻게 되었는지와 침이 한 일을 설명하세요.`,
+    q: `접시와 시험관에 검출 용액을 넣어 네 가지 결과를 확인하세요. 두 검출 용액의 결과를 근거로, ${TS}의 ${TERMS.starch}이 어떻게 되었는지 설명하세요.`,
     hint: `<b>먼저</b> 접시의 두 칸과 두 시험관을 모두 누르고 시험관을 ${TERMS.hot}에 담가 네 가지 결과를 다 보세요. ${IOD.short}은 무엇을 찾는 용액이고 ${BEN.short}은 무엇을 찾는 용액인가요?<br><b>그래도 어렵다면</b> 「${euro(IOD.after)} 변하지 않았으므로 ○○이 남아 있지 않고, ${euro(BEN.after)} 변했으므로 ○○이 생겼다.」에 맞춰 써 보세요. 01 지켜보기의 확대 모형을 켜 보아도 좋아요.`,
-    model: `${TS}의 ${TERMS.starch}은 없어진 것이 아니라 <mark>${euro(TERMS.maltose)} 분해</mark>되었다. ${euro(IOD.after)} 변하지 않은 것은 <mark>${TERMS.starch}이 남아 있지 않기</mark> 때문이고, ${BEN.short}이 ${euro(BEN.after)} 변한 것은 ${TERMS.maltose}과 같은 <mark>당이 생겼기</mark> 때문이다. ${eul(TERMS.water)} 넣은 ${TW}에서는 ${TERMS.starch}이 그대로이고 당이 생기지 않았으므로, 침 속의 ${TERMS.enzyme}인 <mark>${TERMS.amylase}</mark>가 ${eul(TERMS.starch)} ${euro(TERMS.maltose)} 분해한 것이다.`,
+    model: `${TS}의 ${TERMS.starch}은 침 속의 ${TERMS.enzyme}인 <mark>${TERMS.amylase}</mark>에 의해 <mark>${euro(TERMS.maltose)} 분해</mark>되었다. ${IOD.short}이 ${euro(IOD.after)} 변하지 않았으므로 <mark>${TERMS.starch}이 남아 있지 않다</mark>. ${BEN.short}이 ${euro(BEN.after)} 변했으므로 ${TERMS.maltose}과 같은 <mark>당이 생겼다</mark>.`,
   },
   {
     id: 'q3', title: `${TERMS.ice}에 담그면`,
-    q: `${eul(TERMS.saliva)} 넣은 시험관(${TERMS.starch} 용액 + ${IOD.short})을 두 개 만들어 하나는 ${TERMS.warm}에, 다른 하나는 ${TERMS.ice}에 10분 담그려고 해요. 두 시험관의 ${IOD.after}은 각각 어떻게 될까요? 먼저 예상을 쓰고, 간이 실험으로 확인한 뒤 고쳐 쓰세요. 침의 소화 작용과 온도의 관계도 써 보세요.`,
+    q: `${eul(TERMS.saliva)} 넣은 시험관 두 개를 하나는 ${TERMS.warm}에, 하나는 ${TERMS.ice}에 10분 담그면 ${IOD.after}은 각각 어떻게 될까요? 먼저 예상을 쓰고, 간이 실험으로 확인한 뒤 온도와 관련지어 고쳐 쓰세요.`,
     hint: `<b>먼저</b> 침은 입안에서 일해요. 우리 몸속의 온도는 두 비커 가운데 어느 쪽과 비슷한가요?<br><b>그래도 어렵다면</b> 간이 실험에서 두 시험관을 서로 다른 비커에 담그고 10분 뒤의 색을 견주어 보세요. 두 시험관에서 다른 것은 물의 온도뿐이에요.`,
-    model: `${TERMS.warm}에 담근 시험관은 <mark>${IOD.after}이 사라지고</mark>, ${TERMS.ice}에 담근 시험관은 <mark>${IOD.after}이 거의 그대로</mark>이다. 두 시험관 모두 ${eul(TERMS.saliva)} 넣었고 온도만 달랐으므로, 침의 소화 작용은 <mark>체온과 비슷한 온도에서 활발</mark>하고 온도가 낮으면 잘 일어나지 않는다. 그래서 실험에서 시험관을 ${TERMS.warm}에 담근다.`,
+    model: `${TERMS.warm}에 담근 시험관은 <mark>${IOD.after}이 사라지고</mark>, ${TERMS.ice}에 담근 시험관은 <mark>${IOD.after}이 거의 그대로</mark>이다. 두 시험관은 온도만 달랐다. 침의 소화 작용은 <mark>체온과 비슷한 온도에서 활발</mark>하고, 온도가 낮으면 잘 일어나지 않는다.`,
   },
 ];
 const waitBtn = '<button class="btn small" data-mini="wait">끝까지 기다리기</button>', syncWait = (i, c) => { const s = i.state(); c.querySelector('[data-mini="wait"]').disabled = !s.both || s.min >= MC.RUN_MIN; };
@@ -3283,7 +3314,7 @@ function build(m) {
   s.$('.sd-names input').addEventListener('change', e => { st.view.names = e.target.checked; touch(); });
   root.addEventListener('click', e => {
     const b = e.target.closest('button'); if (!b || b.disabled) return; const a = b.dataset.act;
-    if (a === 'undo') undo(m); else if (a === 'restart') restart(m); else if (a === 'check') check(m); else if (a === 'go') SS.go('detect');
+    if (a === 'undo') undo(m); else if (a === 'restart') restart(m); else if (a === 'check') check(m); else if (a === 'go') SS.go(hot ? 'quest' : 'detect');
     else if (a === 'lens') { st.view.lens = !st.view.lens; touch(); }
     else if (b.dataset.p) act(m, () => { st.watch.predict = st.watch.predict === b.dataset.p ? null : b.dataset.p; });
     else if (b.dataset.note) { const [k, v] = b.dataset.note.split(':'); setNote(k, v); }
@@ -3346,7 +3377,7 @@ function render() {
   const bt = hot ? (v.hot ? '끝까지 데우기' : '') : v.viewing != null ? '지금 모습으로' : v.running ? '끝까지 기다리기' : ''; H.btn.hidden = !bt; if (bt) setT(H.btn, bt);
   /* 안내 — 화면 문장과 #live를 같은 값에서 */
   if (u.note && performance.now() > u.noteT) u.note = '';
-  const g = s.$('.sd-guide'), html = u.note ? esc(u.note) : GUIDE[m](v.guide), key = JSON.stringify(Object.assign({}, v.guide, { min: v.guide.k === 'viewing' ? v.guide.min : 0, h: 0 }));
+  const g = s.$('.sd-guide'), html = u.note ? esc(u.note) : GUIDE[m](hot ? v.guide : Object.assign({ p: st.watch.predict }, v.guide)), key = JSON.stringify(Object.assign({}, v.guide, { min: v.guide.k === 'viewing' ? v.guide.min : 0, h: 0 }));
   setH(g, html); g.classList.toggle('warn', !!u.note && u.warn); g.classList.toggle('good', !u.note && v.ok);
   if (!u.note && (key !== u.key || said)) { if (u.key) announce([said, plain(html)].filter(Boolean).join('. ').replace(/\.\. /g, '. ')); u.key = key; said = ''; }
   /* 단계 · 도구 */
@@ -3357,12 +3388,13 @@ function render() {
   const chip = (e, on, hex, name) => { e.classList.toggle('on', on); e.style.background = on ? hex : ''; e.style.color = on ? Indicator.textOn(hex) : ''; setT(e, on && names ? name : ''); };
   if (!hot) {
     s.cell.forEach((b, n) => { const c = v.rows[Math.floor(n / 6)].cells[n % 6]; chip(b.firstChild, c.on, c.hex, c.name); at(b, 'aria-disabled', !v.done); b.classList.toggle('sel', v.viewing === c.min); at(b, 'aria-pressed', v.viewing === c.min); at(b, 'aria-label', `시험관 ${b.dataset.k} ${c.min}분, ${c.on ? c.name : '빈 칸'}`); });
+    { const e = s.$('.sd-predict'), low = innerWidth <= 860 && innerHeight > innerWidth, to = low ? s.root : s.$('.sd-panel'); if (e.parentNode !== to) to.insertBefore(e, low ? s.$('.sd-side') : s.$('.sd-model')); e.classList.toggle('low', low); e.hidden = low && !(v.ready && st.watch.min === 0 && !v.both); }
     $$('.sd-pchip', s.root).forEach(b => { at(b, 'aria-pressed', st.watch.predict === b.dataset.p); b.disabled = st.watch.min > 0 || v.both; });
     $$('[data-note]', s.root).forEach(b => { const [k, x] = b.dataset.note.split(':'); at(b, 'aria-pressed', st.watch.note[k] === x); at(b, 'aria-disabled', !v.done); });
     s.$('[data-act="check"]').disabled = !v.done || !v.noted || v.checked; s.$('.sd-go').hidden = !v.ok;
   } else {
     s.cells.forEach((e, n) => { const c = v.cells.find(x => x.id === e.dataset.id); chip(e.firstChild, c.on, c.hex, c.name); at(e, 'data-match', c.match == null ? '' : c.match); e.querySelectorAll('button').forEach(b => { at(b, 'aria-pressed', c.mine === b.dataset.v); at(b, 'aria-disabled', !c.ready); }); setH(e.querySelector('.flag'), c.match == null ? '' : c.match ? icon('check') : '다시'); });
-    s.$('[data-act="check"]').disabled = v.n < 4 || v.checked;
+    s.$('[data-act="check"]').disabled = v.n < 4 || v.checked; s.$('.sd-go').hidden = !v.ok;
   }
 }
 
